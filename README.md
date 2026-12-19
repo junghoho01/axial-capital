@@ -1,6 +1,6 @@
 # Axial Capital
 
-A web design concept for a fictional investment firm in Southeast Asia. All companies, figures and contact details are illustrative.
+A web design concept for a fictional investment firm in Southeast Asia. All companies and figures are illustrative. The WhatsApp link is for Xthink design enquiries.
 
 Open index.html directly. No dependencies or build step.
 
