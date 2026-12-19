@@ -2,7 +2,7 @@ const $ = (s) => document.querySelector(s);
 let canvas = $("canvas"),
   draw;
 try {
-  const gl = canvas.getContext("webgl", { antialias: true });
+  const gl = canvas.getContext("webgl", { antialias: !matchMedia("(pointer:coarse)").matches });
   if (gl && gl.getExtension("OES_standard_derivatives")) draw = sculpture(gl);
 } catch (error) {
   console.warn(error);
@@ -132,7 +132,7 @@ function sculpture(gl) {
   const points = [],
     indices = [],
     count = 112,
-    sides = 40;
+    sides = matchMedia("(pointer:coarse)").matches ? 24 : 40;
   for (let i = 0; i < count; i++) {
     const a = (i * 2 * Math.PI) / count;
     const start = points.length / 3;
@@ -194,11 +194,17 @@ function fallback(ctx) {
     }
   };
 }
+let lastScroll = -1;
 function update(now) {
   frame = 0;
+  const mobile = innerWidth <= 850;
+  if (mobile && !paused && drag === null && now - last < (scrollY === lastScroll ? 30 : 15)) {
+    schedule();
+    return;
+  }
+  lastScroll = scrollY;
   const rect = $(".stage").getBoundingClientRect();
   const height = $(".hero").offsetHeight;
-  const mobile = innerWidth <= 850;
   if (rect.bottom <= 0 || rect.top > innerHeight) {
     $("#portfolio").style.clipPath = "none";
     last = now;
@@ -206,7 +212,7 @@ function update(now) {
   }
   const p = Math.min(2, Math.max(0, -rect.top / height));
   const s = ease(clamp((p - 0.15) / 0.7)) + ease(clamp((p - 1.15) / 0.7));
-  const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 1.6));
+  const size = Math.round(canvas.clientWidth * Math.min(devicePixelRatio, mobile ? 1.15 : 1.6));
   if (canvas.width !== size) canvas.width = canvas.height = size;
   if (!paused && drag === null) spin += Math.min(50, now - last) * 0.00022;
   last = now;
@@ -224,7 +230,7 @@ function update(now) {
     copy.style.opacity = paused ? 1 : 1 - entering;
   }
   const fade = Math.pow(Math.sin(s * Math.PI), 2);
-  if (!paused) {
+  if (!paused && !mobile) {
     const reveal = clamp(
       (innerHeight - $("#portfolio").getBoundingClientRect().top) / innerHeight,
     );
