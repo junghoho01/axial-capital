@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050912" />
+    <title>Axial Capital — Independent investment firm | Concept</title>
+    <meta
+      name="description"
+      content="A fictional private investment firm in Southeast Asia. Interactive portfolio concept."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="motion.js" defer></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="mark" viewBox="0 0 48 40">
+        <path
+          fill="currentColor"
+          d="M0 39 19 1h9L9 39zm14 0 16.5-33L35 15 23 39zm14 0 9-19 10 19z"
+        />
+      </symbol>
+    </svg>
+    <main>
+      <div id="journey">
+        <div class="stage">
+          <div id="art">
+            <canvas
+              aria-label="Sculpture of twisting blue fins. Use the left and right keys to rotate."
+              tabindex="0"
+            ></canvas>
+          </div>
+          <header>
+            <a class="brand" href="#home"
+              ><svg><use href="#mark" /></svg>Axial<span>Capital</span></a
+            >
+            <nav id="nav">
+              <a href="#firm">Firm</a><a href="#strategy">Strategy</a
+              ><a href="#portfolio">Portfolio</a
+              ><a href="#contact">Contact ↗</a>
+            </nav>
+            <a href="#contact" class="pill">Get in touch <b>↗</b></a>
+            <button id="menu" aria-controls="nav" aria-expanded="false">
+              Menu +
+            </button>
+          </header>
+          <section class="hero" id="home">
+            <div class="copy">
+              <div class="label">Independent investment firm</div>
+              <h1>Capital in<br />motion<span>.</span></h1>
+              <p>
+                We invest in founder-led companies shaping the future of
+                Southeast Asia.
+              </p>
+              <a class="cta" href="#firm">Discover Axial <b>↓</b></a>
+            </div>
+            <div class="base">
+              <a href="#firm"><i></i>Scroll to explore</a
+              ><button id="play" aria-label="Pause motion">Ⅱ</button
+              ><span>↔ &nbsp; Drag to rotate</span>
+            </div>
+          </section>
+          <section id="firm" class="chapter">
+            <div class="copy">
+              <div class="label">01 &nbsp; / &nbsp; The firm</div>
+              <h2>Built for the<br />second act<span>.</span></h2>
+              <p>
+                We partner with founders who have built a profitable business in
+                one market and want to take it across borders. From Kuala
+                Lumpur, we help hire local teams, find distribution partners and
+                open the next office.
+              </p>
+              <a class="line" href="#strategy">How we invest <b>↓</b></a>
+            </div>
+          </section>
+          <section id="strategy" class="chapter">
+            <div class="copy">
+              <div class="label">02 &nbsp; / &nbsp; Strategy</div>
+              <h2>Room to<br />grow<span>.</span></h2>
+              <p>
+                We take minority stakes so founders can keep control. Our first
+                investment funds a specific expansion plan, with capital held
+                back for the next milestone.
+              </p>
+              <div class="metrics">
+                <div>US$5–25m<small>Initial investment</small></div>
+                <div>5–10 yrs<small>Investment horizon</small></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="portfolio">
+        <div class="label">03 &nbsp; / &nbsp; Portfolio</div>
+        <h2>Partner companies<span>.</span></h2>
+        <div id="list">
+          <details open>
+            <summary>
+              <svg viewBox="0 0 50 50">
+                <path
+                  d="M1 38 18 9h11L12 38zm16 0L34 9l6 10-11 19zm17 0 9-15 7 15z"
+                /></svg
+              >Relay<span>Logistics</span>
+            </summary>
+            <article>
+              <strong>Malaysia &nbsp; / &nbsp; 2025</strong>
+              <p>
+                Relay links independent trucking fleets across the peninsula.
+                Our investment supports a cold chain route connecting food
+                producers in Johor with retailers in Singapore.
+              </p>
+            </article>
+          </details>
+          <details>
+            <summary>
+              <svg viewBox="0 0 50 50">
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="10"
+                />
+                <circle cx="25" cy="25" r="7" /></svg
+              >Orbis<span>Energy</span>
+            </summary>
+            <article>
+              <strong>Vietnam &nbsp; / &nbsp; 2024</strong>
+              <p>
+                Orbis installs rooftop solar systems for manufacturers. Together
+                we’re building a service team to maintain those installations
+                across three industrial parks.
+              </p>
+            </article>
+          </details>
+          <details>
+            <summary>
+              <svg viewBox="0 0 50 50">
+                <path d="M0 24 22 2v18L0 42zm26 6L48 8v18L26 48z" /></svg
+              >Fold<span>Software</span>
+            </summary>
+            <article>
+              <strong>Singapore &nbsp; / &nbsp; 2023</strong>
+              <p>
+                Fold brings supplier orders and inventory into one workspace for
+                small retailers. Our partnership funds its first Bahasa
+                Indonesia product team in Jakarta.
+              </p>
+            </article>
+          </details>
+        </div>
+      </section>
+      <footer id="contact">
+        <div class="label">04 &nbsp; / &nbsp; Contact</div>
+        <h2>What’s next<span>?</span></h2>
+        <a class="line" href="mailto:hello@axial.example"
+          >hello@axial.example <b>↗</b></a
+        >
+        <div class="end">
+          <svg><use href="#mark" /></svg
+          ><small
+            >Fictional investment firm · Design concept<br />Illustrative
+            companies and figures · Sample email only</small
+          ><a href="#home">Back to top ↑</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
