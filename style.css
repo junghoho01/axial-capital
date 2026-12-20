@@ -124,23 +124,41 @@ b {
   overflow: clip;
 }
 #art {
-  height: 100svh;
-  margin-bottom: -100svh;
+  --stage-height: 100svh;
+  height: var(--stage-height);
+  margin-bottom: calc(-1 * var(--stage-height));
   position: sticky;
   top: 0;
   pointer-events: none;
+  background: radial-gradient(circle closest-side at var(--x, 70%) var(--y, 50%), #1032815e, transparent);
 }
 canvas {
-  position: absolute;
-  top: 50%;
-  left: 70%;
-  width: min(67vw, 104svh);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  display: block;
+  width: 100%;
+  height: 100%;
   pointer-events: auto;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
-  background: radial-gradient(closest-side, #1032815e, transparent);
+}
+body.moving #firm {
+  margin-top: 88svh;
+}
+body.moving #strategy {
+  margin-top: 45svh;
+}
+.core {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: clamp(30px, 6vmin, 78px);
+  height: auto;
+  aspect-ratio: 48 / 40;
+  opacity: 0;
+}
+.base:not(:focus-within) {
+  visibility: var(--visible, visible);
+  opacity: var(--controls, 1);
 }
 canvas:active {
   cursor: grabbing;
@@ -393,12 +411,12 @@ footer .line {
   }
   .hero,
   .chapter {
-    min-height: max(780px, 105svh);
+    min-height: max(790px, 100svh);
     align-items: flex-start;
     padding: 104px var(--pad) 0;
   }
   h1 {
-    font-size: min(17vw, 102px);
+    font-size: min(17vw, max(68px, 8svh), 102px);
     margin: 20px 0;
   }
   p {
@@ -408,10 +426,8 @@ footer .line {
   .cta {
     padding: 11px 20px;
   }
-  canvas {
-    width: min(110vw, 59svh);
-    left: 50%;
-    top: 74%;
+  #art {
+    --stage-height: max(790px, 100svh);
   }
   .base {
     bottom: 12px;
@@ -427,11 +443,14 @@ footer .line {
   .chapter .copy {
     width: 100%;
   }
+  .chapter p {
+    max-width: 32em;
+  }
   .chapter {
     padding-top: 60px;
   }
   h2 {
-    font-size: min(14vw, 80px);
+    font-size: min(14vw, max(56px, 7svh), 80px);
     margin: 20px 0;
   }
   .metrics {
@@ -473,17 +492,7 @@ footer .line {
   }
 }
 
-canvas {
-  width: min(58vw, 88svh);
-}
 @media (max-width: 850px) {
-  .hero,
-  .chapter {
-    min-height: max(790px, 100svh);
-  }
-  canvas {
-    width: min(94vw, 390px, 48svh);
-  }
   .metrics {
     font-size: min(6.5vw, 32px);
   }
@@ -492,9 +501,6 @@ canvas {
   }
   .metrics small {
     font-size: 10px;
-  }
-  .chapter p {
-    max-width: 32em;
   }
 }
 @media (max-width: 360px) {
@@ -536,13 +542,6 @@ footer {
   z-index: 1;
   background: var(--night);
 }
-@media (max-width: 850px) {
-  .chapter .copy {
-    background: linear-gradient(var(--night) 80%, transparent);
-    padding-bottom: 40px;
-  }
-}
-
 /* Language navigation and Chinese typesetting */
 header .language {
   display: inline-grid;
@@ -562,7 +561,7 @@ header .language:hover { text-decoration: underline; text-underline-offset: 5px;
 :lang(zh) h2 { font-size: 5.5vw; }
 :lang(zh) .metrics { font-size: 1.85vw; letter-spacing: 0; white-space: nowrap; }
 @media (max-width: 760px) {
-  :lang(zh) h1 { font-size: 14vw; }
-  :lang(zh) h2 { font-size: 10vw; }
+  :lang(zh) h1 { font-size: min(14vw, max(64px, 8svh)); }
+  :lang(zh) h2 { font-size: min(10vw, max(52px, 7svh)); }
   :lang(zh) .metrics { font-size: 4.3vw; gap: 5vw; }
 }
