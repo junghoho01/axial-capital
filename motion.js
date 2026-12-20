@@ -1,3 +1,4 @@
+const zh = document.documentElement.lang === "zh-Hans";
 const $ = (s) => document.querySelector(s);
 let canvas = $("canvas"),
   draw;
@@ -17,7 +18,7 @@ const play = $("#play"),
   menu = $("#menu");
 function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "Close −" : "Menu +";
+  menu.textContent = zh ? (open ? "关闭 −" : "菜单 +") : (open ? "Close −" : "Menu +");
 }
 menu.onclick = () => toggleMenu(menu.getAttribute("aria-expanded") !== "true");
 $("nav").onclick = () => toggleMenu(false);
@@ -40,7 +41,7 @@ function motion(stop) {
   paused = stop;
   document.body.classList.toggle("paused", stop);
   play.textContent = stop ? "▶" : "Ⅱ";
-  play.setAttribute("aria-label", stop ? "Play motion" : "Pause motion");
+  play.setAttribute("aria-label", zh ? (stop ? "播放动画" : "暂停动画") : (stop ? "Play motion" : "Pause motion"));
   schedule();
 }
 play.onclick = () => motion(!paused);

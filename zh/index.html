@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050912" />
+    <title>Axial Capital — 独立投资机构｜概念作品</title>
+    <meta
+      name="description"
+      content="东南亚独立投资机构 Axial Capital 的互动概念网站。所有企业及数据均为虚构。"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../motion.js" defer></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="mark" viewBox="0 0 48 40">
+        <path
+          fill="currentColor"
+          d="M0 39 19 1h9L9 39zm14 0 16.5-33L35 15 23 39zm14 0 9-19 10 19z"
+        />
+      </symbol>
+    </svg>
+    <main>
+      <div id="journey">
+        <div class="stage">
+          <div id="art">
+            <canvas
+              aria-label="蓝色薄翼组成的螺旋雕塑，可用左右方向键旋转"
+              tabindex="0"
+            ></canvas>
+          </div>
+          <header>
+            <a class="brand" href="#home"
+              ><svg><use href="#mark" /></svg>Axial<span>Capital</span></a
+            >
+            <nav id="nav">
+              <a href="#firm">关于我们</a><a href="#strategy">投资策略</a
+              ><a href="#portfolio">投资组合</a
+              ><a href="#contact">联系我们 ↗</a>
+            </nav>
+            <a class="language" lang="en" hreflang="en" href="../">EN</a><a href="#contact" class="pill">联系我们 <b>↗</b></a>
+            <button id="menu" aria-controls="nav" aria-expanded="false">
+              菜单 +
+            </button>
+          </header>
+          <section class="hero" id="home">
+            <div class="copy">
+              <div class="label">独立投资机构</div>
+              <h1>资本驱动<br />成长<span>。</span></h1>
+              <p>
+                我们投资于由创始人掌舵、正在改变东南亚未来的企业。
+              </p>
+              <a class="cta" href="#firm">了解 Axial <b>↓</b></a>
+            </div>
+            <div class="base">
+              <a href="#firm"><i></i>向下滚动</a
+              ><button id="play" aria-label="暂停动画">Ⅱ</button
+              ><span>↔ 拖动旋转</span>
+            </div>
+          </section>
+          <section id="firm" class="chapter">
+            <div class="copy">
+              <div class="label">01 / 关于我们</div>
+              <h2>迈向增长的<br />下一程<span>。</span></h2>
+              <p>
+                我们与已在本地市场盈利、准备走向海外的创始人合作。团队立足吉隆坡，协助企业在新市场招募人才、寻找分销伙伴并设立办公室。
+              </p>
+              <a class="line" href="#strategy">了解投资方式 <b>↓</b></a>
+            </div>
+          </section>
+          <section id="strategy" class="chapter">
+            <div class="copy">
+              <div class="label">02 / 投资策略</div>
+              <h2>为成长<br />留足空间<span>。</span></h2>
+              <p>
+                我们只持有少数股权，让创始人保有控制权。首笔资金用于具体的扩张计划，其余资金则留待下一个发展阶段。
+              </p>
+              <div class="metrics">
+                <div>500万至2500万美元<small>首笔投资额</small></div>
+                <div>5 至 10 年<small>投资期限</small></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section id="portfolio">
+        <div class="label">03 / 投资组合</div>
+        <h2>合作企业<span>。</span></h2>
+        <div id="list">
+          <details open>
+            <summary>
+              <svg viewBox="0 0 50 50">
+                <path
+                  d="M1 38 18 9h11L12 38zm16 0L34 9l6 10-11 19zm17 0 9-15 7 15z"
+                /></svg
+              >Relay<span>物流</span>
+            </summary>
+            <article>
+              <strong>马来西亚 / 2025</strong>
+              <p>
+                Relay 将马来半岛各地的独立货运车队连接起来。我们投资建设一条冷链运输线路，把柔佛的食品生产商与新加坡的零售商连在一起。
+              </p>
+            </article>
+          </details>
+          <details>
+            <summary>
+              <svg viewBox="0 0 50 50">
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="10"
+                />
+                <circle cx="25" cy="25" r="7" /></svg
+              >Orbis<span>能源</span>
+            </summary>
+            <article>
+              <strong>越南 / 2024</strong>
+              <p>
+                Orbis 为制造企业安装屋顶太阳能系统。我们正共同组建一支服务团队，负责三个工业园区的设备维护。
+              </p>
+            </article>
+          </details>
+          <details>
+            <summary>
+              <svg viewBox="0 0 50 50">
+                <path d="M0 24 22 2v18L0 42zm26 6L48 8v18L26 48z" /></svg
+              >Fold<span>软件</span>
+            </summary>
+            <article>
+              <strong>新加坡 / 2023</strong>
+              <p>
+                Fold 让小型零售商在同一个平台管理供应商订单与库存。我们支持 Fold 在雅加达组建首支印尼语产品团队。
+              </p>
+            </article>
+          </details>
+        </div>
+      </section>
+      <footer id="contact">
+        <div class="label">04 / 联系我们</div>
+        <h2>聊聊网页设计<span>。</span></h2>
+        <a class="line" href="https://wa.me/601157006304" target="_blank" rel="noopener">通过 WhatsApp 联系 Xthink <b>↗</b></a
+        >
+        <div class="end">
+          <svg><use href="#mark" /></svg
+          ><small
+            >网站概念设计由 Xthink 创作<br />所有企业及数据均为虚构。</small
+          ><a href="#home">回到顶部 ↑</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
